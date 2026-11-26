@@ -1,0 +1,28 @@
+{
+  "name": "invoicerelay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3210",
+    "build": "node scripts/check-web.mjs",
+    "start": "next start --hostname 127.0.0.1 --port 3210",
+    "test": "node scripts/check-contracts.mjs",
+    "contracts:compile": "node scripts/compile.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "viem": "2.58.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "ganache": "7.9.2",
+    "solc": "0.8.29",
+    "typescript": "5.9.3"
+  }
+}

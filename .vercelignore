@@ -1,0 +1,11 @@
+.local/
+.devbridge/
+.agents/
+.claude/
+.git/
+.env*
+artifacts/
+coverage/
+*.log
+AGENTS.md
+CLAUDE.md

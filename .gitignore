@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+artifacts/
+coverage/
+.env*
+!.env.example
+.vercel/
+.local/
+*.log
+
+
+# dev-coordinator:start
+/.devbridge/local/
+/.devbridge/STATUS.md
+/.devbridge/bin/__pycache__/
+# dev-coordinator:end
+
+.vercel

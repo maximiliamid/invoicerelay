@@ -1,0 +1,10 @@
+import {createPublicClient, http, defineChain, type Address} from 'viem';
+import {baseSepolia,sepolia} from 'viem/chains';
+import abis from './abis.json';
+export {baseSepolia,sepolia,abis};
+export const lasna=defineChain({id:5318007,name:'Reactive Lasna',nativeCurrency:{name:'Lasna REACT',symbol:'lREACT',decimals:18},rpcUrls:{default:{http:['https://lasna-rpc.rnk.dev/']}},blockExplorers:{default:{name:'Reactscan',url:'https://lasna.reactscan.net'}}});
+export const originClient=createPublicClient({chain:baseSepolia,transport:http('https://sepolia.base.org',{timeout:15000,retryCount:1})});
+export const receiptClient=createPublicClient({chain:sepolia,transport:http('https://ethereum-sepolia-rpc.publicnode.com',{timeout:15000,retryCount:1})});
+export type Deployment={origin:{chainId:number,address:Address|null,block:string|null,transaction:string|null},reactive:{chainId:number,address:Address|null,transaction:string|null},destination:{chainId:number,address:Address|null,block:string|null,transaction:string|null}};
+export type Invoice={id:string,reference:string,referenceHash:string,merchant:string,amount:string,dueAt:number,paidAt:number,payer:string,paymentTx?:string,receiptTx?:string,receipt:boolean,receiptError?:string};
+export const short=(s:string)=>s.length>18?s.slice(0,8)+'…'+s.slice(-6):s;
