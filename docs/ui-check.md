@@ -4,6 +4,8 @@ Checked 26 November 2026 against implementation e52319b and public source 25ae30
 
 Evidence: nine Solidity/state tests passed; Next production build passed; independent read-only review passed. Browser checks covered create, validation, payment simulation, receipt simulation, persistence, clipboard, reset accept/cancel, mode switching, missing/rejected wallet and wrong-network handling. Wallet rejection and switching checks used an isolated fake provider, never an actual signature. Production repeated create/payment/receipt at 375px, with no console errors. Keyboard Enter opened New invoice and focused the reference field; focus outline measured 3px. Local blocked-storage testing rendered a useful error instead of crashing.
 
+Live addendum: after deployment, a separate Chrome recording exercised the production UI against real Base Sepolia and Ethereum Sepolia contracts. A restricted local signing adapter connected two distinct testnet accounts; it signed actual creation, payment and withdrawal transactions. The receipt appeared automatically. public/demo.mp4 records this 60.68-second run, and public/live-evidence.json contains its matching hashes. This is additional live evidence, separate from the earlier fake-provider error tests.
+
 ## Hard gate
 
 - R-02 PASS: product copy contains no em dash.

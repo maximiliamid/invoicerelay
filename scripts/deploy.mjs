@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import {createPublicClient,createWalletClient,http,defineChain,getAddress,parseEther} from 'viem';
+import {createPublicClient,createWalletClient,http,defineChain,getAddress,parseEther,encodeDeployData} from 'viem';
 import {privateKeyToAccount} from 'viem/accounts';
 import {baseSepolia,sepolia} from 'viem/chains';
 import {compile} from './compile.mjs';
@@ -41,7 +41,10 @@ async function deploy(network,name,args,value=0n){
  }
  let tx=state[network]?.pendingTransaction;
  if(!tx){
-  tx=await wallet.deployContract({abi:artifacts[name].abi,bytecode:artifacts[name].bytecode,args,value,gas:4000000n,gasPrice:await pub.getGasPrice()});
+  const data=encodeDeployData({abi:artifacts[name].abi,bytecode:artifacts[name].bytecode,args});
+  const estimate=await pub.estimateGas({account:account.address,data,value});
+  const gas=estimate+(estimate+4n)/5n;
+  tx=await wallet.deployContract({abi:artifacts[name].abi,bytecode:artifacts[name].bytecode,args,value,gas,gasPrice:await pub.getGasPrice()});
   state[network]={chainId:networks[network].chain.id,pendingTransaction:tx};save();
  }
  const receipt=await pub.waitForTransactionReceipt({hash:tx,timeout:180000});
@@ -60,6 +63,18 @@ if(current==='0x0000000000000000000000000000000000000000'){
  if(!tx){tx=await clients.reactive.wallet.writeContract({address:reactor,abi:artifacts.InvoiceReactor.abi,functionName:'configureRecipient',args:[receipt],gas:150000n,gasPrice:await clients.reactive.pub.getGasPrice()});state.configureTransaction=tx;save();}
  const confirmed=await clients.reactive.pub.waitForTransactionReceipt({hash:tx,timeout:180000});if(confirmed.status!=='success')throw Error('Recipient configuration failed');
 }else if(current.toLowerCase()!==receipt.toLowerCase())throw Error('Existing reactor recipient mismatch');
+const callbackGas=1800000n;
+if(await clients.reactive.pub.readContract({address:reactor,abi:artifacts.InvoiceReactor.abi,functionName:'callbackGas'})!==callbackGas){
+ const {pub,wallet}=clients.reactive;
+ let tx=state.callbackGasTransaction;
+ if(!tx){
+  const call={address:reactor,abi:artifacts.InvoiceReactor.abi,functionName:'setCallbackGas',args:[callbackGas],account:account.address};
+  const estimate=await pub.estimateContractGas(call);
+  tx=await wallet.writeContract({...call,account,gas:estimate+(estimate+4n)/5n,gasPrice:await pub.getGasPrice()});state.callbackGasTransaction=tx;save();
+ }
+ const confirmed=await pub.waitForTransactionReceipt({hash:tx,timeout:180000});if(confirmed.status!=='success')throw Error('Callback gas configuration failed');
+}
+if(await clients.reactive.pub.readContract({address:reactor,abi:artifacts.InvoiceReactor.abi,functionName:'callbackGas'})!==callbackGas)throw Error('Callback gas configuration mismatch');
 for(const[name,address,contract,field,expected]of[
  ['reactive',reactor,'InvoiceReactor','originBook',origin],
  ['reactive',reactor,'InvoiceReactor','recipient',receipt],
@@ -67,5 +82,5 @@ for(const[name,address,contract,field,expected]of[
  ['destination',receipt,'ReceiptBook','reactor',reactor],
  ['destination',receipt,'ReceiptBook','serviceProvider',proxy]
 ]){const got=await clients[name].pub.readContract({address,abi:artifacts[contract].abi,functionName:field});if(got.toLowerCase()!==expected.toLowerCase())throw Error(field+' does not match deployment');}
-fs.mkdirSync('public',{recursive:true});fs.writeFileSync('public/deployments.json',JSON.stringify({origin:state.origin,reactive:state.reactive,destination:state.destination,configurationTransaction:state.configureTransaction??null},null,2)+'\n');
+fs.mkdirSync('public',{recursive:true});fs.writeFileSync('public/deployments.json',JSON.stringify({origin:state.origin,reactive:state.reactive,destination:state.destination,configurationTransaction:state.configureTransaction??null,callbackGas:Number(callbackGas),callbackGasTransaction:state.callbackGasTransaction??null},null,2)+'\n');
 console.log('Three testnet deployments verified. Public manifest saved. Live delivery still needs a paid invoice and destination receipt.');

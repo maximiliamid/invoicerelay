@@ -1,0 +1,129 @@
+{
+  "checkedAt": "2026-11-26T11:15:59.995Z",
+  "networks": {
+    "origin": 84532,
+    "reactive": 5318007,
+    "destination": 11155111
+  },
+  "deployments": {
+    "origin": {
+      "chainId": 84532,
+      "address": "0xd0cf5cae70b16ca337f70a1d877a018ae871e544",
+      "block": "63847767",
+      "transaction": "0x512bafea5d44b114b72fbb855ade1ceb4d6a501bc976ad6dd402b01dc26916ef"
+    },
+    "reactive": {
+      "chainId": 5318007,
+      "address": "0xd0cf5cae70b16ca337f70a1d877a018ae871e544",
+      "block": "9292380",
+      "transaction": "0x4473b0ed48c49a609c9685e91d8f7f1fbf020f52a21f2756b1a8663b58991e45"
+    },
+    "destination": {
+      "chainId": 11155111,
+      "address": "0xec79e016ccb1ec5bfac96f1815d71e9b2f1186e1",
+      "block": "12216116",
+      "transaction": "0x12c747fb5fdc9788d520b15c4892e4e62c4f6fe91c2a64dcf1f195dd99b21ba1"
+    },
+    "configurationTransaction": "0x69cfd53894dda5ddab890f4e2d4d7ec0347b7db94aed7ea260ee0a67278fadef",
+    "callbackGas": 1800000,
+    "callbackGasTransaction": "0x1bb597257bcd8e2e0f11f5b93c99a08a2bf317402e59bee4651c4de048e56fcf"
+  },
+  "flows": [
+    {
+      "label": "Initial smoke with gas recovery",
+      "invoiceId": "0xdac7fe8a7e0904172f4cc1cfbced1a38c18c7e650bcf930eac1699aecda7f6de",
+      "payment": "0x57fe69d556f57560b706376d66189d4dedfabd1457e4da8b227b4772f9a92c95",
+      "withdrawal": "0xd0a6ed59284ad1fb5e74eba18b209a44d62ffad0a1280059cfbf68880e6d2a5c",
+      "amountWei": "10000000000000",
+      "payer": "0xF106d12ac7C7aa89C2e3e4C1981508839D263e09",
+      "merchant": "0x7E0f75876c9Ce55F10df79043CebEC5fF5CBe506",
+      "sourceLog": "6",
+      "sourceTimestamp": "1795691519",
+      "receiptTimestamp": "1795691640",
+      "elapsedSeconds": "121",
+      "reactiveRequests": [
+        {
+          "transaction": "0xe14f28eebd2adcfb27150e3d1b2a0cfbb75aef5890b44b02493087fda70c3296",
+          "block": "9292467",
+          "eventName": "DeliveryRequested",
+          "args": {
+            "deliveryId": "0x10e7fde256e1946050d21f4f56d540e5ef9efcb701a487fa3bde6825da5c9af4",
+            "invoiceId": "0xdac7fe8a7e0904172f4cc1cfbced1a38c18c7e650bcf930eac1699aecda7f6de",
+            "retry": false
+          }
+        },
+        {
+          "transaction": "0x119f0cca34bcfa9b610dc2674ea7fb6ef493fe59341eea1e7114e70d9e61dc97",
+          "block": "9292570",
+          "eventName": "DeliveryRequested",
+          "args": {
+            "deliveryId": "0x10e7fde256e1946050d21f4f56d540e5ef9efcb701a487fa3bde6825da5c9af4",
+            "invoiceId": "0xdac7fe8a7e0904172f4cc1cfbced1a38c18c7e650bcf930eac1699aecda7f6de",
+            "retry": true
+          }
+        }
+      ],
+      "destinationReceipt": {
+        "transaction": "0x99944cf93fb9aa4b9bd09e550f666bfbef952b94f42fb76ae81eefa83323b6af",
+        "block": "12216127",
+        "eventName": "ReceiptRecorded",
+        "args": {
+          "invoiceId": "0xdac7fe8a7e0904172f4cc1cfbced1a38c18c7e650bcf930eac1699aecda7f6de",
+          "sourceTx": "0x57fe69d556f57560b706376d66189d4dedfabd1457e4da8b227b4772f9a92c95",
+          "sourceLog": "6",
+          "merchant": "0x7E0f75876c9Ce55F10df79043CebEC5fF5CBe506",
+          "amount": "10000000000000"
+        }
+      },
+      "receiptVerified": true
+    },
+    {
+      "label": "Recorded live UI flow",
+      "invoiceId": "0x9c03eba4dc473c239bfff301b1e68fc00d2e69ad8cdaaa546556c1e7b09c79be",
+      "payment": "0xba5c59a23ba84012598c3c35d5d93a4c985b5be7d914259702c13fe75d08bd36",
+      "withdrawal": "0x3d97d3f405a575bbbf230940b0016e80e569ca877101fdc23e407ff7c4df3c00",
+      "amountWei": "10000000000000",
+      "payer": "0xF106d12ac7C7aa89C2e3e4C1981508839D263e09",
+      "merchant": "0x7E0f75876c9Ce55F10df79043CebEC5fF5CBe506",
+      "sourceLog": "14",
+      "sourceTimestamp": "1795691709",
+      "receiptTimestamp": "1795691712",
+      "elapsedSeconds": "3",
+      "reactiveRequests": [
+        {
+          "transaction": "0x22dd7b4f89626b84d5ad618b2fcc60b7f9e806bc5fd68fcf5e8870089217a0ef",
+          "block": "9292641",
+          "eventName": "DeliveryRequested",
+          "args": {
+            "deliveryId": "0x8a73c7a745d745f91ee20b1628f8d2aea438e6e629fbeb4e2821c186edb4a216",
+            "invoiceId": "0x9c03eba4dc473c239bfff301b1e68fc00d2e69ad8cdaaa546556c1e7b09c79be",
+            "retry": false
+          }
+        }
+      ],
+      "destinationReceipt": {
+        "transaction": "0x8f1b54515af8ebc00a6b65c0f906ffb976f4fcff09fb3ebe7973c2f6dbfec368",
+        "block": "12216133",
+        "eventName": "ReceiptRecorded",
+        "args": {
+          "invoiceId": "0x9c03eba4dc473c239bfff301b1e68fc00d2e69ad8cdaaa546556c1e7b09c79be",
+          "sourceTx": "0xba5c59a23ba84012598c3c35d5d93a4c985b5be7d914259702c13fe75d08bd36",
+          "sourceLog": "14",
+          "merchant": "0x7E0f75876c9Ce55F10df79043CebEC5fF5CBe506",
+          "amount": "10000000000000"
+        }
+      },
+      "receiptVerified": true
+    }
+  ],
+  "recovery": {
+    "initialDeploymentReverted": "0xb58779b7aabd10ec2d27c1c4c98fd4b1c69a7f2f665de05b60ef3d484a13bada",
+    "initialCallbackFailed": "0xe3b562cd18c370f13cd74fed1fb430880699901ba71031b34513209266ffd3c8",
+    "reason": "Deployment and first callback exhausted fixed gas limits. Deployment now estimates gas plus 20 percent. Callback configured to 1800000; original stored payload retried without repayment."
+  },
+  "limitations": [
+    "Testnet only; unaudited.",
+    "Both demo accounts are locally controlled test accounts.",
+    "Elapsed times are differences between chain block timestamps, not a benchmark or guarantee."
+  ]
+}
